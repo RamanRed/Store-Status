@@ -1,4 +1,4 @@
-# Purplle Store Intelligence OS 🛡️🛍️
+# Store Intelligence OS 🛡️🛍️
 ### Unified Real-Time Store Operations, Security & Retail Analytics Platform
 
 > **Purplle Tech Challenge 2026 — Round 2 Submission**  
@@ -12,7 +12,7 @@
 
 ---
 
-## 📋 Hackathon Submission Compliance Checklist
+## 📋 Compliance Checklist
 
 This project is fully compliant with the Purplle Tech Challenge requirements:
 *   [x] **Git Repository Structure:** Matches the recommended layout (`backend/app`, `backend/pipeline`, `backend/tests`, `docs/DESIGN.md`, `docs/CHOICES.md`).
