@@ -1,0 +1,60 @@
+{
+  "store_id": "STORE_BLR_002",
+  "store_name": "Purplle Experience Store — Bangalore",
+  "zones": [
+    {
+      "zone_id": "ENTRY_ZONE",
+      "label": "Store Entrance",
+      "x1": 0,
+      "y1": 0,
+      "x2": 640,
+      "y2": 200,
+      "camera_type": "entry"
+    },
+    {
+      "zone_id": "SKINCARE_ZONE",
+      "label": "Skincare Section",
+      "x1": 0,
+      "y1": 200,
+      "x2": 320,
+      "y2": 480,
+      "camera_type": "floor"
+    },
+    {
+      "zone_id": "MAKEUP_ZONE",
+      "label": "Makeup Section",
+      "x1": 320,
+      "y1": 200,
+      "x2": 640,
+      "y2": 480,
+      "camera_type": "floor"
+    },
+    {
+      "zone_id": "FRAGRANCE_ZONE",
+      "label": "Fragrance Section",
+      "x1": 0,
+      "y1": 480,
+      "x2": 320,
+      "y2": 720,
+      "camera_type": "floor"
+    },
+    {
+      "zone_id": "HAIRCARE_ZONE",
+      "label": "Haircare Section",
+      "x1": 320,
+      "y1": 480,
+      "x2": 640,
+      "y2": 720,
+      "camera_type": "floor"
+    },
+    {
+      "zone_id": "BILLING_ZONE",
+      "label": "Billing Counter Area",
+      "x1": 0,
+      "y1": 720,
+      "x2": 640,
+      "y2": 960,
+      "camera_type": "billing"
+    }
+  ]
+}

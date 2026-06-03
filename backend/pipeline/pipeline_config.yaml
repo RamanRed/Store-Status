@@ -1,0 +1,39 @@
+stores:
+- store_id: STORE_BLR_002
+  timezone: Asia/Kolkata
+  cameras:
+  - camera_id: CAM_ENTRY_01
+    type: entry
+    label: Main Entrance
+    video: data/CAM_1.mp4
+    clip_start_time: "2026-03-03T14:00:00+05:30"
+    is_active: true
+    is_paused: false
+  - camera_id: CAM_FLOOR_01
+    type: floor
+    label: Main Floor
+    video: data/CAM_2.mp4
+    clip_start_time: "2026-03-03T14:00:00+05:30"
+    is_active: true
+    is_paused: false
+  - camera_id: CAM_FLOOR_02
+    type: floor
+    label: Floor Section B
+    video: data/CAM_3.mp4
+    clip_start_time: "2026-03-03T14:00:00+05:30"
+    is_active: true
+    is_paused: false
+  - camera_id: CAM_BILLING_01
+    type: billing
+    label: Billing Counter
+    video: data/CAM_4.mp4
+    clip_start_time: "2026-03-03T14:00:00+05:30"
+    is_active: true
+    is_paused: false
+  - camera_id: CAM_ENTRY_02
+    type: entry
+    label: Side Entrance
+    video: data/CAM_5.mp4
+    clip_start_time: "2026-03-03T14:00:00+05:30"
+    is_active: true
+    is_paused: false

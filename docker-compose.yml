@@ -1,0 +1,118 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: purplle-postgres
+    environment:
+      POSTGRES_USER: purplle
+      POSTGRES_PASSWORD: purplle_secret
+      POSTGRES_DB: store_intelligence
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U purplle -d store_intelligence"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: purplle-redis
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ramanred/purplle-store-api:latest
+    container_name: purplle-store-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./backend/pipeline/pipeline_config.yaml:/app/pipeline/pipeline_config.yaml
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://purplle:purplle_secret@postgres:5432/store_intelligence
+      - REDIS_URL=redis://redis:6379/0
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - WEAPON_MODEL_PATH=/app/models/weapon/best.pt
+      - PEOPLE_MODEL_PATH=/app/models/people/best.pt
+      - WEAPON_CONF_THRESHOLD=0.40
+      - PEOPLE_CONF_THRESHOLD=0.15
+      - SNAPSHOT_INTERVAL_FRAMES=30
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; r = httpx.get('http://localhost:8000/api/v1/health', timeout=5); r.raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+
+  pipeline:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ramanred/purplle-store-api:latest
+    container_name: purplle-pipeline
+    command: python -m pipeline.detect multi --config pipeline/pipeline_config.yaml
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./backend/pipeline/pipeline_config.yaml:/app/pipeline/pipeline_config.yaml
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://purplle:purplle_secret@postgres:5432/store_intelligence
+      - REDIS_URL=redis://redis:6379/0
+      - API_BASE_URL=http://api:8000/api/v1
+      - PYTHONUNBUFFERED=1
+      - WEAPON_MODEL_PATH=/app/models/weapon/best.pt
+      - PEOPLE_MODEL_PATH=/app/models/people/best.pt
+      - WEAPON_CONF_THRESHOLD=0.40
+      - PEOPLE_CONF_THRESHOLD=0.15
+      - SNAPSHOT_INTERVAL_FRAMES=30
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: on-failure
+    healthcheck:
+      disable: true
+
+  dashboard:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    image: ramanred/purplle-dashboard:latest
+    container_name: purplle-dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+      - API_BASE_URL_INTERNAL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:

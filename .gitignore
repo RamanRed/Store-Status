@@ -1,0 +1,65 @@
+# Video files - too large for Git/GitHub, download separately
+**/*.mp4
+**/*.avi
+**/*.mov
+**/*.mkv
+**/*.webm
+**/*.mp3
+**/*.wav
+
+# Model weights - download separately (e.g. from Google Drive / releases)
+**/*.pt
+**/*.onnx
+**/*.joblib
+**/*.pkl
+**/*.h5
+**/*.pb
+**/*.weights
+**/*.bin
+**/*.engine
+
+# Allow .gitkeep files so the directory structure is maintained
+!**/models/people/.gitkeep
+!**/models/weapon/.gitkeep
+!**/.gitkeep
+
+# Node modules
+node_modules/
+**/node_modules/
+
+# Next.js build outputs
+.next/
+**/.next/
+.swc/
+
+# Python caching & environments
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+htmlcov/
+*.db
+
+# Specific DB files generated during runs
+data/store_intelligence.db
+backend/data/store_intelligence.db
+*.db-journal
+*.sqlite3
+
+# Secrets and environment overrides
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+
+# OS and system files
+.DS_Store
+Thumbs.db
+*.log
+
