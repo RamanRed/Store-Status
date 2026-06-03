@@ -48,7 +48,7 @@ Ensure **Docker Desktop** is running. Running via Docker Compose automatically p
 
 ```bash
 # 1. Clone the repository and navigate to root directory
-git clone <your-repo-url> && cd store-intelligence
+git clone (https://github.com/RamanRed/Store-Status.git) && cd store-intelligence
 
 # 2. Copy the environment configuration
 cp .env.example .env
